@@ -1,0 +1,15 @@
+creates a script that checks for and removes duplicate lines in a text file
+
+#!/bin/bash
+input_file="input.txt"
+output_file="output.txt"
+sort "input file" | "output_file"
+echo "Duplicate lines removed successfully."
+
+Explanation:
+> The script starts with a shebang (#!/bin/bash), which indicates that the script should be interpreted using the Bash shell.
+> The input_file variable is set to the name of the input file containing duplicate lines (change this to your actual input file name).
+> The output_file variable is set to the name of the output file where the duplicates will be removed (change this to your desired output file name).
+> The script uses the sort command to sort the lines in the input file. Sorting the lines ensures that duplicate lines are grouped together.
+> The sorted lines are then passed through the uniq command, which removes consecutive duplicate lines. The output of this process is redirected to the output file.
+> After the duplicates are removed, the script prints a success message.

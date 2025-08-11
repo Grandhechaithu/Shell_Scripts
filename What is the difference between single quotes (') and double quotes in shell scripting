@@ -1,0 +1,15 @@
+What is the difference between single quotes (') and double quotes (") in shell scripting
+
+Single quotes: Everything between single quotes is treated as a literal string. Variable names and most special characters are not expanded.
+
+Double quotes: Variables and certain special characters within double quotes are expanded. The contents are subject to variable substitution and command substitution.
+
+#!/bin/bash
+# Assign the value "Hello" to the variable abcd
+abcd="Hello"
+# Single quotes prevent variable expansion; prints the string literally
+echo '
+You can't use 'macro parameter character #' in math mode
+abcd
+# Double quotes allow variable expansion; prints the value of the variable
+echo "$abcd"   # Output: Hello

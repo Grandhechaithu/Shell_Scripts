@@ -1,0 +1,7 @@
+Command-line arguments are values provided to a script when it is executed. They can be accessed within the script using special variables like 
+2, etc., where $1 represents the first argument, $2 represents the second argument, and so on.
+
+#!/bin/bash
+echo "Script name: $0"
+echo "First argument: $1"
+echo "Second argument: $2"

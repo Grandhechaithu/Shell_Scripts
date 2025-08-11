@@ -1,0 +1,30 @@
+Shell script that you can use to find and list all empty files in a directory using the 'find' and 'stat' commands:
+
+#!/bin/bash
+directory="$1"
+if [ -z "$directory" ]; then
+echo "Usage: $0 <directory>"
+exit 1
+fi
+
+if [ ! -d "$directory" ]; then
+echo "Error: '$directory' is not a valid directory."
+exit 1
+fi
+echo "Empty files in $directory:"
+find "$directory" -type f -empty
+
+Explanation:
+
+'#!/bin/bash': This is called a "shebang," and it tells the operating system to use the Bash shell to interpret and execute the script.
+'directory="$1" ': This line assigns the first command-line argument (denoted by $1) to the variable 'directory'.
+'if [ -z "$directory" ]; then': This line starts an if statement that checks whether the 'directory' variable is empty (-z tests for an empty string).
+'echo "Usage: $0 <directory>" ': If the directory is empty, this line prints a usage message, where '$0' represents the script's name.
+'exit 1': This line exits the script with an exit code of '1', indicating an error.
+'fi': This line marks the end of the 'if' statement.
+'if [ ! -d "$directory" ]; then': This starts another if statement to check if the provided directory exists ('-d' tests for a directory).
+'echo "Error: '$directory' is not a valid directory." ': If the provided directory doesn't exist, this line prints an error message.
+'exit 1': Exits the script with an exit code of '1'.
+'fi': Marks the end of the second 'if' statement.
+'echo "Empty files in $directory:" ': If everything is valid so far, this line prints a message indicating that the script will list empty files in the specified directory.
+'find "$directory" -type f -empty': This line uses the `find` command to search for empty files ('-empty') of type regular files ('-type f') in the specified directory. It then lists these empty files.

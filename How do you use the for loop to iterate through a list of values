@@ -1,0 +1,17 @@
+#!/bin/bash
+
+fruits=("apple" "banana" "cherry" "date")
+for fruit in "${fruits[@]}"; do
+echo "Current fruit: $fruit"
+done
+
+Explanation:
+
+fruits = line creates an array named fruits with four elements: "apple", "banana", "cherry", and "date".
+
+> for fruit in "${fruits[@]}"; do: This line starts a for loop. Here's what each part means:
+> for fruit: This declares a loop variable called fruit. In each iteration of the loop, fruit will hold the value of the current element from the fruits array.
+> "${fruits[@]}": This is an array expansion that takes all the elements from the fruits array. The "${...}" syntax ensures that each element is treated as a separate item.
+> do: This keyword marks the beginning of the loop body.
+> echo "Current fruit: $fruit": Inside the loop, this line uses the echo command to display the current value of the loop variable fruit. It prints a message like "Current fruit: apple" for each fruit in the array.
+> done: This keyword marks the end of the loop body. It tells the script that the loop has finished.

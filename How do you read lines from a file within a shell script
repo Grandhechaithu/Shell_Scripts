@@ -1,0 +1,36 @@
+To read lines from a file within a shell script, we can use various methods, but one common approach is to use a while loop in combination with the read command. Here's how we can do it:
+#!/bin/bash
+file="/home/jayeshkumar/jayesh.txt"
+# Check if the file exists
+if [ -e "$file" ]; then
+while IFS= read -r line; do
+echo "Line read: $line"
+# Add your processing logic here
+done < "$file"
+else
+echo "File not found: $file"
+fi
+
+Explanation:
+
+1. #!/bin/bash: This is the shebang line that specifies the interpreter (/bin/bash) to be used for running the script.
+
+2. file="/home/jayeshkumar/jayesh.txt": This line defines the variable file and assigns the full path to the file jayesh.txt in the /home/jayeshkumar directory. Change this path to match the actual path of the file you want to read.
+
+3. if [ -e "$file" ]; then: This line starts an if statement. It checks if the file specified by the variable $file exists. The -e flag checks for file existence.
+
+4. while IFS= read -r line; do: This line initiates a while loop that reads lines from the file.
+
+IFS=: The IFS (Internal Field Separator) is set to an empty value to preserve leading and trailing spaces.
+read -r line: This reads the current line from the file and stores it in the variable line.
+5. echo "Line read: $line": This line prints the content of the line that was read from the file. The variable $line contains the current line's content.
+
+6. # Add your processing logic here: This is a placeholder comment where you can add your own logic to process each line. For example, you might analyze the line, extract information, or perform specific actions based on the content.
+
+7. done < "$file": This marks the end of the while loop. The < "$file" redirects the content of the file to be read by the loop.
+
+8. else: If the file does not exist (the condition in the if statement is false), the script executes the code under the else branch.
+
+9. echo "File not found: $file": This line prints an error message indicating that the specified file was not found.
+
+10. fi: This line marks the end of the if statement.

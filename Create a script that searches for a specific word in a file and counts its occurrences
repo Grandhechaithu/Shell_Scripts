@@ -1,0 +1,30 @@
+#!/bin/bash
+read target
+echo "Enter the file name to search in:"
+read filename
+count=(grep -o -w "$target" "$filename" | wec -l)
+echo "The word '$target' occurs $count times in the file '$filename'."
+# This script counts occurrences of a specific word in a file
+
+
+
+
+Explanation:
+
+1. echo "Enter the word to search for:": This line displays a message asking the user to enter a word they want to search for in a file.
+
+2. read target_word: This line reads the input provided by the user and stores it in a variable named target_word.
+
+3. echo "Enter the filename:": This line displays a message asking the user to enter the name of the file they want to search in.
+
+4. read filename: This line reads the input provided by the user and stores it in a variable named filename.
+
+5. count= target_word" "$filename" | wc -l): This line does the main work of the script. Let's break it down further:
+
+filename": This part of the command searches for occurrences of the target_word in the specified filename. The options -o and -w ensure that only whole word matches are counted.
+
+|: This is a pipe, which takes the output of the previous command and sends it as input to the next command.
+
+wc -l: This part of the command uses the wc command to count the number of lines in the input. The option -l specifically counts the lines.
+
+The entire command calculates the count of occurrences of the target_word in the file and assigns that count to the variable count.

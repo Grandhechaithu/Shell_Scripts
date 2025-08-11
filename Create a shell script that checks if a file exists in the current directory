@@ -1,0 +1,23 @@
+#!/bin/bash
+filename="variable.txt"
+if [ -e "$filename" ]; then
+    echo "File '$filename' exists in the current directory."
+else
+    echo "File '$filename' does not exist in the current directory."
+fi
+
+Explanation:
+
+#!/bin/bash: This is the shebang line that specifies the interpreter (/bin/bash) to be used for running the script.
+
+file="example.txt": This line defines the variable file and assigns the value "example.txt" to it. You can replace this with the name of the file you want to check for.
+
+if [ -e "$file" ]; then: This line starts an if statement. The condition [ -e "$file" ] checks if the file specified by the value of the file variable exists. The -e flag is used to check for file existence.
+
+echo "File exists: $file": If the condition is true (i.e., the file exists), this line prints a message indicating that the file exists, along with the file's name.
+
+else: If the condition is false (i.e., the file doesn't exist), the script executes the code under the else branch.
+
+echo "File not found: $file": This line prints an error message indicating that the specified file was not found, along with the file's name.
+
+fi: This line marks the end of the if statement.

@@ -1,0 +1,17 @@
+Conditional statements in shell scripting allow us to make decisions and control the flow of our script based on certain conditions. They enable our script to execute different sets of commands depending on whether a particular condition is true or false. The primary conditional statements in shell scripting are the if statement, the elif statement (optional), and the else statement (optional).
+
+f [ condition ]; then
+# Commands to execute if the condition is true
+elif [ another_condition ]; then
+# Commands to execute if another_condition is true (optional)
+else
+# Commands to execute if none of the conditions are true (optional)
+fi
+
+Explanation:
+
+> [ condition ]:Command that evaluates the condition and returns a true (0) or false (non-zero) exit status.
+> then: It is a keyword which indicates that the commands following it will be executed if the condition evaluates to true.
+> elif (short for "else if"): It is a section that allows us to specify additional conditions to check.
+> else: it is a section that contains commands that will be executed if none of the conditions are true.
+> fi: It is a keyword that marks the end of the conditional block.

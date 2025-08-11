@@ -1,0 +1,33 @@
+#!/bin/bash
+# Declare an array
+array=(3 56 24 89 67)
+
+# Initialize a variable to store the maximum value, starting with the first element
+
+max=${array[0]}
+
+# Iterate through the array
+
+for num in "${array[@]}"; do
+
+# Compare each element with the current maximum
+
+    if ((num > max)); then
+        max=$num
+    fi
+done
+
+# Print the maximum value
+
+echo "The maximum element in the array is: $max"
+
+Explanation:
+
+'#!/bin/bash': The shebang line specifies that the script should be interpreted using the Bash shell.
+'array=(3 56 24 89 67)': The array is declared and initialized with values.
+'max=${array[0]}': 'max' is initialized with the first element of the array.
+'for num in "${array[@]}"; do': A 'for' loop is used to iterate through the elements of the array.
+'if ((num > max)); then': An 'if' statement checks if the current element 'num' is greater than the current maximum 'max'.
+'max=$num': If 'num' is greater than 'max', 'max' is updated with the value of num.
+'done': The 'for' loop is closed.
+'echo "The maximum element in the array is: $max" ': Finally, the script prints the maximum value found in the array.
