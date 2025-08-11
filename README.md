@@ -41,7 +41,7 @@ Perfect for students, freshers, or anyone aiming to **boost their DevOps skills*
 ## 🚀 How to Run
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/shell-scripting-devops.git
+   git clone https://github.com/Grandhechaithu/Shell_Scripts.git
    cd shell-scripting-devops
 
 ## Make a script executable:
